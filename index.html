@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW GO — drop 03, stay low</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050303; --red:#E00000; --red-deep:#5A0000; --bone:#EDE8E2; --dim:#6B5F5A;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);color:var(--bone);font-family:'IBM Plex Mono',monospace;
+    overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  ::selection{background:var(--red);color:#fff}
+
+  /* red arrow backdrop */
+  .arrow-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .arrow-bg svg{
+    position:absolute;right:-18vw;top:8vh;width:95vw;min-width:640px;
+    filter:blur(26px);opacity:.8;
+    animation:loom 12s var(--ease) infinite alternate;
+  }
+  @keyframes loom{from{transform:translate(0,0) rotate(0)}to{transform:translate(-3vw,3vh) rotate(-2deg)}}
+
+  .content{position:relative;z-index:1}
+
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px clamp(20px,6vw,90px) 60px;position:relative}
+  .stack{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.86;user-select:none}
+  .stack .row1,.stack .row2{display:block;letter-spacing:.02em}
+  .stack .row1{font-size:clamp(4.6rem,20vw,15rem);filter:url(#erode)}
+  .stack .row2{font-size:clamp(4.6rem,20vw,15rem);margin-left:clamp(20px,6vw,110px);filter:url(#erode)}
+  .stack .w{color:var(--red)}
+  .stack .row1,.stack .row2{animation:stampin .7s var(--ease) backwards}
+  .stack .row2{animation-delay:.18s}
+  @keyframes stampin{from{opacity:0;transform:scale(1.28)}to{opacity:1;transform:none}}
+  .doodle{
+    position:absolute;left:clamp(190px,42vw,760px);bottom:32vh;width:clamp(80px,14vw,180px);
+    stroke:var(--bone);opacity:.9;
+  }
+  .hero .meta{
+    margin-top:6vh;display:flex;gap:26px;flex-wrap:wrap;
+    font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);
+  }
+  .hero .meta b{color:var(--red);font-weight:500}
+
+  /* countdown */
+  .count{padding:clamp(60px,9vw,110px) clamp(20px,6vw,90px);border-top:1px solid #1C1412}
+  .count .lab{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+  .clock{display:flex;gap:clamp(12px,3vw,34px);flex-wrap:wrap}
+  .cell{min-width:clamp(72px,14vw,150px)}
+  .cell .n{
+    font-family:'Anton',sans-serif;font-size:clamp(2.6rem,9vw,6.4rem);line-height:1;color:var(--bone);
+    font-variant-numeric:tabular-nums;
+  }
+  .cell .u{margin-top:8px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+
+  /* marquee */
+  .tape{border-top:1px solid var(--red-deep);border-bottom:1px solid var(--red-deep);overflow:hidden;background:#0A0505}
+  .tape .track{display:flex;width:max-content;animation:roll 18s linear infinite;padding:13px 0}
+  .tape span{
+    font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--red);
+    font-size:clamp(.95rem,2.4vw,1.3rem);letter-spacing:.14em;white-space:nowrap;padding-right:1.8em;
+  }
+  @keyframes roll{to{transform:translateX(-50%)}}
+
+  /* classified grid */
+  .vault{padding:clamp(70px,10vw,130px) clamp(20px,6vw,90px)}
+  .vault h2{
+    font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,5.4vw,3.4rem);
+    letter-spacing:.02em;margin-bottom:8px;filter:url(#erode)
+  }
+  .vault .sub{color:var(--dim);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:44px}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+  @media(max-width:820px){.vgrid{grid-template-columns:1fr}}
+  .item{
+    border:1px solid #241A17;background:linear-gradient(160deg,#0C0807,#070404);
+    aspect-ratio:4/5;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .6s var(--ease), border-color .6s var(--ease);
+  }
+  .item:hover{transform:translateY(-8px);border-color:var(--red-deep)}
+  .item .ghost{
+    font-family:'Anton',sans-serif;font-size:clamp(3rem,8vw,5rem);color:#171010;
+    text-transform:uppercase;user-select:none;
+    transition:color .6s var(--ease), transform .6s var(--ease);
+  }
+  .item:hover .ghost{color:#241414;transform:scale(1.06)}
+  .item .tag{
+    position:absolute;top:14px;left:14px;font-size:.62rem;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;
+  }
+  .item .cls{
+    position:absolute;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;
+    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .item .cls b{color:var(--red);font-weight:500}
+  .item .bar{position:absolute;inset:auto 0 0 0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+  .item:hover .bar{transform:scaleX(1)}
+
+  /* creed */
+  .creed{padding:0 clamp(20px,6vw,90px) clamp(90px,12vw,150px);max-width:820px}
+  .creed p{
+    font-size:clamp(1rem,2.4vw,1.3rem);line-height:2.1;color:#B8ACA5;
+  }
+  .creed p b{color:var(--bone);font-weight:500}
+  .creed .sig{margin-top:30px;color:var(--red);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase}
+
+  footer{
+    border-top:1px solid #1C1412;padding:28px clamp(20px,6vw,90px);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  }
+  footer b{color:var(--bone);font-weight:500}
+
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="erode">
+    <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="arrow-bg" aria-hidden="true">
+  <svg viewBox="0 0 900 600">
+    <path fill="#4A0000" d="M60 90c190 240 330 330 520 360l-70 60 330 40-120-300-60 80C500 280 360 190 130 40z"/>
+  </svg>
+</div>
+
+<div class="content">
+
+  <header class="hero">
+    <h1 class="stack" aria-label="LOW GO">
+      <span class="row1">LO<span class="w">W</span></span>
+      <span class="row2">GO</span>
+    </h1>
+    <svg class="doodle" viewBox="0 0 160 90" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 14c40 44 66 58 108 62"/>
+      <path d="M96 82l26-4-10-24"/>
+    </svg>
+    <div class="meta">
+      <span>underground supply</span>
+      <b>drop 03 — inbound</b>
+      <span>no restocks</span>
+    </div>
+  </header>
+
+  <section class="count">
+    <p class="lab rv">doors open in</p>
+    <div class="clock rv" id="clock" role="timer" aria-label="Countdown to drop 03">
+      <div class="cell"><div class="n" id="dd">00</div><div class="u">days</div></div>
+      <div class="cell"><div class="n" id="hh">00</div><div class="u">hours</div></div>
+      <div class="cell"><div class="n" id="mm">00</div><div class="u">min</div></div>
+      <div class="cell"><div class="n" id="ss">00</div><div class="u">sec</div></div>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="track">
+      <span>Stay low · move quiet · drop 03 ·</span>
+      <span>Stay low · move quiet · drop 03 ·</span>
+    </div>
+  </div>
+
+  <section class="vault">
+    <h2 class="rv">The vault</h2>
+    <p class="sub rv">three pieces. zero photos. you know how this works.</p>
+    <div class="vgrid">
+      <div class="item rv">
+        <span class="tag">LG-031</span>
+        <span class="ghost">???</span>
+        <div class="cls"><span>heavyweight</span><b>classified</b></div>
+        <div class="bar"></div>
+      </div>
+      <div class="item rv">
+        <span class="tag">LG-032</span>
+        <span class="ghost">???</span>
+        <div class="cls"><span>cut &amp; sewn</span><b>classified</b></div>
+        <div class="bar"></div>
+      </div>
+      <div class="item rv">
+        <span class="tag">LG-033</span>
+        <span class="ghost">???</span>
+        <div class="cls"><span>headwear</span><b>classified</b></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="creed">
+    <p class="rv">Lorem ipsum subterraneum dolor sit amet. We don't advertise; <b>we point</b>. One arrow, painted low on the wall, aimed at the people who were already looking down. Consectetur streetwear adipiscing — if you found this page, <b>the drop found you first</b>.</p>
+    <p class="sig rv">— LOW GO, est. below</p>
+  </section>
+
+</div>
+
+<footer>
+  <span><b>LOW GO</b> — stay low</span>
+  <span>© 2026 Muhammad Hamza Khan</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold:.15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // countdown to drop
+  const target = new Date('2026-08-01T18:00:00Z').getTime();
+  const $ = id => document.getElementById(id);
+  function tick(){
+    let ms = Math.max(0, target - Date.now());
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5);  ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4);   ms -= m * 6e4;
+    const s = Math.floor(ms / 1e3);
+    $('dd').textContent = String(d).padStart(2,'0');
+    $('hh').textContent = String(h).padStart(2,'0');
+    $('mm').textContent = String(m).padStart(2,'0');
+    $('ss').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
